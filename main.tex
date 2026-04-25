@@ -1,0 +1,295 @@
+% !TEX program = xelatex
+\documentclass[a4paper,12pt,UTF8]{ctexart}
+
+% ======================== 页面设置 ========================
+\usepackage[top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm, headheight=14pt]{geometry}
+
+% ======================== 字体设置 ========================
+% 中文字体（Windows: 宋体/黑体, Overleaf: Fandol）
+% 英文字体使用 Times 系开源替代（TeX Gyre Termes）
+\setmainfont{TeX Gyre Termes}
+\setsansfont{TeX Gyre Termes}
+\setmonofont{TeX Gyre Cursor}
+
+% ======================== 宏包加载 ========================
+\usepackage[numbers]{natbib}          % 数字引用格式
+\usepackage{graphicx}                 % 图片支持
+\usepackage{amsmath,amssymb,amsthm}   % 数学公式
+\usepackage{booktabs}                 % 专业表格
+\usepackage{enumitem}                 % 列表定制
+\usepackage{xcolor}                   % 颜色支持
+\usepackage{fancyhdr}                 % 页眉页脚
+\usepackage{titling}                  % 标题控制
+\usepackage{setspace}                 % 行距控制
+\usepackage{caption}                  % 图表标题
+\usepackage{float}                    % 浮动体控制
+\usepackage{multirow}                 % 表格合并行
+
+\usepackage[
+    colorlinks=true,
+    linkcolor=blue!70!black,
+    citecolor=green!50!black,
+    urlcolor=blue!70!black,
+    bookmarksnumbered=true,
+    pdfstartview=FitH
+]{hyperref}
+
+% ======================== 超链接样式 ========================
+\hypersetup{
+    pdftitle={深度学习课程实践报告},
+    pdfauthor={佛山大学},
+    pdfencoding=auto,
+    psdextra,
+}
+
+% ======================== 页眉页脚 ========================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\leftmark}
+\fancyhead[R]{\small《深度学习》课程实践报告}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% 封面页使用 plain 样式（无页眉页脚）
+\fancypagestyle{plain}{
+    \fancyhf{}
+    \fancyfoot[C]{\thepage}
+    \renewcommand{\headrulewidth}{0pt}
+    \renewcommand{\footrulewidth}{0pt}
+}
+
+% ======================== 行距设置 ========================
+\setstretch{1.5}
+
+% ======================== 图表路径 ========================
+\graphicspath{{figures/}}
+
+% ======================== 自定义命令 ========================
+% 封面标题字段（请根据实际情况修改）
+\newcommand{\reporttitle}{Transformer 在视觉任务中的应用研究}         % ← 修改为你的主题
+\newcommand{\reportclass}{软件工程X班}                               % ← 修改班级
+\newcommand{\reportsubject}{软件工程/智能科学与技术}                    % ← 修改专业
+\newcommand{\reportauthor}{张三}                                      % ← 修改姓名
+\newcommand{\reportid}{202XXXXXXXX}                                   % ← 修改学号
+\newcommand{\reportdate}{\today}                                      % ← 完成日期
+
+% =============================================================================
+%                            文 档 开 始
+% =============================================================================
+\begin{document}
+
+% ========================== 封 面 ==========================
+\begin{titlepage}
+\begin{center}
+    \vspace*{1cm}
+
+    \includegraphics[height=2.5cm]{logo.png}\\[0.5cm]
+
+    % ---------- 主标题 ----------
+    {\LARGE\bfseries \reporttitle}\\[0.8cm]
+
+    % ---------- 副标题 ----------
+    {\Large\songti 《深度学习》课程实践报告}\\[3cm]
+
+    % ---------- 作者信息 ----------
+    \begin{spacing}{2.0}
+    {\large
+        \begin{tabular}{rl}
+            \textbf{学\qquad 院：} & 计算机与人工智能学院 \\
+            \textbf{专\qquad 业：} & \reportsubject \\
+            \textbf{班\qquad 级：} & \reportclass \\
+            \textbf{姓\qquad 名：} & \reportauthor \\
+            \textbf{学\qquad 号：} & \reportid \\
+        \end{tabular}
+    }
+    \end{spacing}
+
+    \vfill
+
+    {\large \reportdate}
+
+\end{center}
+\end{titlepage}
+
+\newpage
+
+% =============================================================================
+%  第 1 节  研究动机
+% =============================================================================
+\section{研究动机}
+\label{sec:motivation}
+
+【建议篇幅：约 0.5 页】
+
+请在此阐述所选方向的研究动机，包括但不限于：
+\begin{itemize}[leftmargin=2em]
+    \item 该方向旨在解决什么核心问题？
+    \item 这个问题为何具有重要的理论和实际意义？
+    \item 现有方法存在哪些不足，促使了新的研究？
+\end{itemize}
+
+\textbf{写作提示：}本节应让读者在短时间内理解你为什么选择这个方向，
+以及该方向的学术/产业价值。建议引用相关文献佐证。
+
+% 示例引用格式：如 He 等人~\cite{he2016deep} 提出了残差网络。
+
+% =============================================================================
+%  第 2 节  核心方法原理
+% =============================================================================
+\section{核心方法原理}
+\label{sec:methodology}
+
+【建议篇幅：约 2 页】
+
+\subsection{基本思想}
+
+请描述该方向的核心思想与关键直觉。
+
+\subsection{数学表达}
+
+请在此给出关键的数学公式。示例如下：
+
+给定输入 $\mathbf{x} \in \mathbb{R}^d$，模型的输出可以表示为：
+\begin{equation}
+    \hat{y} = f_\theta(\mathbf{x}) = \sigma(\mathbf{W} \mathbf{x} + \mathbf{b})
+    \label{eq:basic}
+\end{equation}
+其中 $\mathbf{W} \in \mathbb{R}^{m \times d}$ 为权重矩阵，$\mathbf{b} \in \mathbb{R}^m$ 为偏置向量，
+$\sigma(\cdot)$ 为非线性激活函数。
+
+对于 Transformer 中的自注意力机制，其核心计算为：
+\begin{equation}
+    \mathrm{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V})
+    = \mathrm{softmax}\!\left(\frac{\mathbf{Q}\mathbf{K}^\top}{\sqrt{d_k}}\right)\mathbf{V}
+    \label{eq:attention}
+\end{equation}
+其中 $\mathbf{Q}, \mathbf{K}, \mathbf{V}$ 分别为查询、键、值矩阵，$d_k$ 为键向量的维度。
+
+\subsection{网络结构}
+
+请在此描述关键的网络结构，并建议插入结构示意图。
+
+% 插入图片示例：
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.8\textwidth]{network-architecture.pdf}
+%     \caption{网络结构示意图}
+%     \label{fig:architecture}
+% \end{figure}
+
+\subsection{训练策略}
+
+请描述关键的训练策略，如损失函数设计、优化器选择、学习率调度等。
+
+% =============================================================================
+%  第 3 节  代表性论文分析
+% =============================================================================
+\section{代表性论文分析}
+\label{sec:papers}
+
+【建议篇幅：约 2 页，精读 2--3 篇代表性论文】
+
+\subsection{论文一：\texorpdfstring{\textit{Attention Is All You Need}~\cite{vaswani2017attention}}{Attention Is All You Need}}
+
+\subsubsection{核心贡献}
+
+请分析该论文的核心贡献，例如：
+\begin{enumerate}[leftmargin=2em]
+    \item 提出了纯注意力机制的序列转换模型；
+    \item 引入了多头注意力机制；
+    \item 在机器翻译任务上达到了当时的最佳结果。
+\end{enumerate}
+
+\subsubsection{实验分析}
+
+请分析该论文的关键实验结果，包括：
+\begin{itemize}[leftmargin=2em]
+    \item 使用的数据集及评估指标；
+    \item 与基线方法的对比结果；
+    \item 消融实验的发现。
+\end{itemize}
+
+\subsection{论文二：\texorpdfstring{\textit{An Image is Worth 16x16 Words}~\cite{dosovitskiy2021image}}{An Image is Worth 16x16 Words}}
+
+\subsubsection{核心贡献}
+
+请分析该论文的核心贡献。
+
+\subsubsection{实验分析}
+
+请分析该论文的关键实验结果。
+
+\subsection{论文X：\texorpdfstring{……}{……}}
+
+请在此分析其他代表性论文的核心贡献与关键实验结果。
+
+% =============================================================================
+%  第 4 节  应用场景
+% =============================================================================
+\section{应用场景}
+\label{sec:applications}
+
+【建议篇幅：约 1 页】
+
+请列举该方向的实际或潜在应用场景，建议结合具体案例进行说明。
+例如：计算机视觉（图像分类、目标检测、图像分割）、
+自然语言处理（机器翻译、文本摘要、对话系统）、
+跨模态应用（视觉-语言模型、图文生成）、
+科学研究（蛋白质结构预测、药物发现）等领域。
+
+% =============================================================================
+%  第 5 节  个人见解与局限性
+% =============================================================================
+\section{结论}
+\label{sec:insights}
+
+【建议篇幅：约 1 页】
+
+\subsection{个人评价}
+
+请阐述你对这一研究方向的独立判断：
+\begin{itemize}[leftmargin=2em]
+    \item 该方向最重要的成就是什么？
+    \item 哪些方面被高估了？哪些被低估了？
+    \item 你认为该方向的未来发展趋势如何？
+\end{itemize}
+
+\subsection{现有局限性}
+
+请分析当前方法存在的主要局限性。
+
+\subsection{可能的改进方向}
+
+请提出你认为有前景的改进方向或新的研究思路。
+
+% =============================================================================
+%  声明
+% =============================================================================
+\newpage
+\section*{声\qquad 明}
+\addcontentsline{toc}{section}{声明}
+
+本文的内容由本人独立完成，以下为 AI 工具使用情况的如实说明：
+
+\medskip
+
+\begin{itemize}[leftmargin=4em, labelsep=1em]
+    \item[\(\square\)] \textbf{概念辅助理解} —— 使用 AI 工具辅助理解论文或课程中的概念。
+    \item[\(\square\)] \textbf{调试代码} —— 使用 AI 工具辅助调试实验代码。
+    \item[\(\checkmark\)] \textbf{语言润色} —— 使用 AI 工具对文本进行语言润色。
+\end{itemize}
+
+\medskip
+
+本人确认：经 AI 辅助生成的内容均已经过本人充分理解、审核与确认，
+所有观点及结论均为本人独立思考的结果。
+
+% =============================================================================
+%  参考文献
+% =============================================================================
+\newpage
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
